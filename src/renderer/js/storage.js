@@ -19,21 +19,21 @@ const Storage = (() => {
     return currentSession;
   }
 
-  function addMessage(sender, text) {
-    if (!currentSession) return null;
+  function addMessage(sender, text, session = currentSession) {
+    if (!session) return null;
     const msg = {
       id: `msg_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
       sender,
       text,
       timestamp: new Date().toISOString(),
     };
-    currentSession.messages.push(msg);
+    session.messages.push(msg);
     return msg;
   }
 
-  async function save() {
-    if (!currentSession || currentSession.messages.length === 0) return;
-    await window.duckAPI.saveSession(currentSession);
+  async function save(session = currentSession) {
+    if (!session || session.messages.length === 0) return;
+    await window.duckAPI.saveSession(session);
   }
 
   async function getAllSessions() {

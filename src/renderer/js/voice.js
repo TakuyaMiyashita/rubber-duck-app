@@ -146,6 +146,14 @@ const Voice = (() => {
       }
     } catch (e) {
       console.warn('Transcription failed:', e);
+      // 無言で失敗させない: 録音を止めてエラー状態を通知
+      processing = false;
+      if (isListening) {
+        isListening = false;
+        cleanup();
+      }
+      setState('error');
+      return;
     }
 
     processing = false;

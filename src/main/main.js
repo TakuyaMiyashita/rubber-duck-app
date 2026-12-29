@@ -48,11 +48,28 @@ function createWindow() {
   }
 }
 
-// IPC: セッション保存
+// セッションIDは storage.js の `session_${Date.now()}` 形式のみ許可（パストラバーサル対策）
+const SESSION_ID_RE = /^session_\d+$/;
+
+function isValidSessionId(id) {
+  return typeof id === 'string' && SESSION_ID_RE.test(id);
+}
+
+// IPC: セッション保存（一時ファイルに書いてからリネームするアトミック置換）
 ipcMain.handle('save-session', async (_event, session) => {
+  if (!session || !isValidSessionId(session.id)) {
+    throw new Error('Invalid session id');
+  }
   ensureDataDir();
   const filePath = path.join(getDataPath(), `${session.id}.json`);
-  fs.writeFileSync(filePath, JSON.stringify(session, null, 2), 'utf-8');
+  const tmpPath = `${filePath}.${process.pid}.tmp`;
+  try {
+    fs.writeFileSync(tmpPath, JSON.stringify(session, null, 2), 'utf-8');
+    fs.renameSync(tmpPath, filePath);
+  } catch (err) {
+    try { fs.unlinkSync(tmpPath); } catch (_) {}
+    throw err;
+  }
   return true;
 });
 
@@ -61,20 +78,28 @@ ipcMain.handle('get-sessions', async () => {
   ensureDataDir();
   const dir = getDataPath();
   const files = fs.readdirSync(dir).filter(f => f.endsWith('.json'));
-  const sessions = files.map(f => {
-    const data = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf-8'));
-    return {
-      id: data.id,
-      createdAt: data.createdAt,
-      messageCount: data.messages ? data.messages.length : 0,
-    };
-  });
+  const sessions = [];
+  for (const f of files) {
+    // 壊れたファイルはスキップして他のセッションは表示する
+    try {
+      const data = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf-8'));
+      if (!data || !isValidSessionId(data.id)) continue;
+      sessions.push({
+        id: data.id,
+        createdAt: data.createdAt,
+        messageCount: Array.isArray(data.messages) ? data.messages.length : 0,
+      });
+    } catch (err) {
+      console.warn(`Skipping unreadable session file ${f}:`, err.message);
+    }
+  }
   sessions.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
   return sessions;
 });
 
 // IPC: セッション読み込み
 ipcMain.handle('load-session', async (_event, sessionId) => {
+  if (!isValidSessionId(sessionId)) return null;
   const filePath = path.join(getDataPath(), `${sessionId}.json`);
   if (!fs.existsSync(filePath)) return null;
   return JSON.parse(fs.readFileSync(filePath, 'utf-8'));

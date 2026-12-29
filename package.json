@@ -22,11 +22,6 @@
     ],
     "extraResources": [
       {
-        "from": "bin/macos/",
-        "to": "bin",
-        "filter": ["**/*"]
-      },
-      {
         "from": "models/",
         "to": "models",
         "filter": ["*.bin"]
@@ -35,11 +30,25 @@
     "mac": {
       "category": "public.app-category.developer-tools",
       "target": "dmg",
-      "icon": "build/icon.png"
+      "icon": "build/icon.png",
+      "extraResources": [
+        {
+          "from": "bin/macos/",
+          "to": "bin",
+          "filter": ["**/*"]
+        }
+      ]
     },
     "win": {
       "target": "nsis",
-      "icon": "build/icon.png"
+      "icon": "build/icon.png",
+      "extraResources": [
+        {
+          "from": "bin/windows/",
+          "to": "bin",
+          "filter": ["**/*"]
+        }
+      ]
     },
     "nsis": {
       "oneClick": true,

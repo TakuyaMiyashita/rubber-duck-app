@@ -86,12 +86,32 @@
         } else if (state === 'denied') {
           micBtn.classList.add('mic-btn--denied');
           micBtn.title = 'Microphone access denied';
+        } else if (state === 'error') {
+          inputField.placeholder = 'Voice input failed. Check whisper-cli / model setup.';
         }
       },
     });
 
+    // whisper の利用可否を起動時に確認
+    let whisperAvailable = false;
+    const unavailableMsg = 'Voice input unavailable: whisper-cli or models/ggml-base.bin not found';
+    window.duckAPI.whisperReady().then((ready) => {
+      whisperAvailable = !!ready;
+      if (!whisperAvailable) {
+        micBtn.classList.add('mic-btn--denied');
+        micBtn.title = unavailableMsg;
+      }
+    }).catch(() => {
+      micBtn.classList.add('mic-btn--denied');
+      micBtn.title = unavailableMsg;
+    });
+
     micBtn.addEventListener('click', () => {
       if (viewingHistory) return;
+      if (!whisperAvailable) {
+        inputField.placeholder = unavailableMsg;
+        return;
+      }
       Voice.toggle();
     });
   }
@@ -100,8 +120,12 @@
   function sendMessage(text) {
     if (!text || viewingHistory) return;
 
+    // 送信元セッションを捕捉（遅延中に New Session / 履歴表示されても取り違えない）
+    const session = Storage.getCurrentSession();
+    if (!session) return;
+
     // ユーザーメッセージ
-    const userMsg = Storage.addMessage('user', text);
+    const userMsg = Storage.addMessage('user', text, session);
     Chat.renderMessage(userMsg);
 
     // ダックの応答
@@ -110,14 +134,22 @@
 
     const delay = Duck.getResponseDelay();
     setTimeout(() => {
-      Chat.hideTypingIndicator();
       const responseText = Duck.generateResponse();
-      const duckMsg = Storage.addMessage('duck', responseText);
-      Chat.renderMessage(duckMsg);
+      const duckMsg = Storage.addMessage('duck', responseText, session);
 
-      // セッション保存
-      Storage.save();
+      // 表示中のセッションが送信元と一致するときだけ描画
+      if (isDisplaying(session)) {
+        Chat.hideTypingIndicator();
+        Chat.renderMessage(duckMsg);
+      }
+
+      // セッション保存（送信元セッションに対して）
+      Storage.save(session);
     }, delay);
+  }
+
+  function isDisplaying(session) {
+    return !viewingHistory && Storage.getCurrentSession() === session;
   }
 
   function handleSend() {
@@ -240,7 +272,8 @@
       viewingHistory = false;
       inputField.disabled = false;
       inputField.placeholder = 'Talk to your duck...';
-      Chat.renderAllMessages(session.messages);
+      // 返事待ちの未保存メッセージも含むメモリ上のセッションを表示
+      Chat.renderAllMessages(currentSession.messages);
     } else {
       // 過去セッションを閲覧
       viewingHistory = true;

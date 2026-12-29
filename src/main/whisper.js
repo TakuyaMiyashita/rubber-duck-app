@@ -21,24 +21,54 @@ function getModelPath() {
 }
 
 // whisper-cli のバイナリパスを解決
+const isWin = process.platform === 'win32';
+const BIN_NAME = isWin ? 'whisper-cli.exe' : 'whisper-cli';
+const PLATFORM_BIN_DIR = isWin ? 'windows' : 'macos';
+
 let whisperBin = null;
 
-function findBinary() {
-  // 1. バンドル済みバイナリ（パッケージ時）
-  const bundled = path.join(getResourcePath(), 'bin', 'whisper-cli');
-  if (fs.existsSync(bundled)) return bundled;
-
-  // 2. Homebrew（開発時）
-  const candidates = [
-    '/opt/homebrew/bin/whisper-cli',   // ARM Mac
-    '/usr/local/bin/whisper-cli',      // Intel Mac
-  ];
-  for (const c of candidates) {
-    if (fs.existsSync(c)) return c;
+function isExecutable(p) {
+  try {
+    if (!fs.statSync(p).isFile()) return false;
+    if (!isWin) fs.accessSync(p, fs.constants.X_OK);
+    return true;
+  } catch (_) {
+    return false;
   }
-  return 'whisper-cli'; // PATH に頼る
 }
 
+function findOnPath() {
+  const dirs = (process.env.PATH || '').split(path.delimiter).filter(Boolean);
+  for (const dir of dirs) {
+    const p = path.join(dir, BIN_NAME);
+    if (isExecutable(p)) return p;
+  }
+  return null;
+}
+
+function findBinary() {
+  const resources = getResourcePath();
+  const candidates = [
+    // 1. バンドル済みバイナリ（パッケージ時）/ 開発時の bin/ 直下
+    path.join(resources, 'bin', BIN_NAME),
+    // 2. 開発時のプラットフォーム別配置（bin/macos/, bin/windows/）
+    path.join(resources, 'bin', PLATFORM_BIN_DIR, BIN_NAME),
+  ];
+  // 3. Homebrew（macOS 開発時）
+  if (process.platform === 'darwin') {
+    candidates.push(
+      '/opt/homebrew/bin/whisper-cli',   // ARM Mac
+      '/usr/local/bin/whisper-cli',      // Intel Mac
+    );
+  }
+  for (const c of candidates) {
+    if (isExecutable(c)) return c;
+  }
+  // 4. PATH 上のバイナリ
+  return findOnPath();
+}
+
+// 見つからない場合はキャッシュせず、次回呼び出し時に再探索する
 function getBinary() {
   if (!whisperBin) whisperBin = findBinary();
   return whisperBin;
@@ -112,11 +142,20 @@ function transcribe(audioData, sampleRate = 16000) {
       return;
     }
 
+    const binPath = getBinary();
+    if (!binPath) {
+      reject(new Error(`${BIN_NAME} not found`));
+      return;
+    }
+    if (!fs.existsSync(getModelPath())) {
+      reject(new Error(`Whisper model not found: ${getModelPath()}`));
+      return;
+    }
+
     const tmpFile = path.join(os.tmpdir(), `duck_audio_${Date.now()}.wav`);
     const wavBuffer = float32ToWav(float32, sampleRate);
     fs.writeFileSync(tmpFile, wavBuffer);
 
-    const binPath = getBinary();
     const binDir = path.dirname(binPath);
 
     execFile(binPath, [
@@ -143,12 +182,7 @@ function transcribe(audioData, sampleRate = 16000) {
 
 function isReady() {
   if (!fs.existsSync(getModelPath())) return false;
-  try {
-    const bin = getBinary();
-    return fs.existsSync(bin) || bin === 'whisper-cli';
-  } catch (_) {
-    return false;
-  }
+  return getBinary() !== null;
 }
 
 module.exports = { transcribe, isReady };

@@ -53,6 +53,7 @@ const Chat = (() => {
 
   function clearMessages() {
     chatArea.innerHTML = '';
+    isTyping = false; // インジケータも消えるのでフラグを戻す
   }
 
   function renderAllMessages(messages) {

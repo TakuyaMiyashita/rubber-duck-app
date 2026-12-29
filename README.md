@@ -109,7 +109,7 @@ curl -L -o models/ggml-base.bin \
 <details>
 <summary><b>Windows</b></summary>
 
-[whisper.cpp releases](https://github.com/ggerganov/whisper.cpp/releases) からビルド済みバイナリを取得し、`bin/` に配置。
+[whisper.cpp releases](https://github.com/ggerganov/whisper.cpp/releases) からビルド済みバイナリ（`whisper-cli.exe` と同梱DLL）を取得し、`bin/windows/` に配置（ビルド時に同梱されます）。
 
 モデルは同様に `models/ggml-base.bin` をダウンロード。
 
