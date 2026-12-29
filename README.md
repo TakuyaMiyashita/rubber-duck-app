@@ -12,7 +12,7 @@
 [![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20Windows-8b949e.svg)](#)
 [![AI Driven](https://img.shields.io/badge/Built%20with-Claude%20Opus%204.6-cc785c.svg)](https://claude.ai)
 
-<p align="center"><img src="src/renderer/assets/duck.svg" width="160" alt="Rubber Duck"></p>
+<p align="center"><img src="docs/images/screenshot.png" width="720" alt="Rubber Duck App"></p>
 <!-- <img src="docs/screenshot.png" alt="Rubber Duck App" width="600"> -->
 
 </div>
