@@ -12,5 +12,5 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 24
-      # 依存はインストールしない（Electron バイナリの取得を避ける）
+      # 依存はインストールしない（node --check はNode.jsだけで動くため）
       - run: npm run check
