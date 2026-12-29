@@ -10,7 +10,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-f0b429.svg)](LICENSE)
 [![Electron](https://img.shields.io/badge/Electron-45-47848F.svg?logo=electron)](https://www.electronjs.org/)
 [![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20Windows-8b949e.svg)](#)
-[![AI Driven](https://img.shields.io/badge/Built%20with-Claude%20Opus%204.6-cc785c.svg)](https://claude.ai)
+[![Built with Claude Opus 4.6](https://img.shields.io/badge/Built%20with-Claude%20Opus%204.6-cc785c.svg)](https://claude.ai)
 
 <p align="center"><img src="docs/images/screenshot.png" width="720" alt="Rubber Duck App"></p>
 <!-- <img src="docs/screenshot.png" alt="Rubber Duck App" width="600"> -->
