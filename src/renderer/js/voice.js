@@ -23,7 +23,7 @@ const Voice = (() => {
   let processing = false;
 
   const SILENCE_THRESHOLD = 0.015;  // RMS がこれ以下 → 無音
-  const SILENCE_LIMIT = 12;         // 無音フレーム数（≒1.5秒 @4096/16kHz）
+  const SILENCE_LIMIT = 12;         // 無音フレーム数（≒3.1秒 @4096/16kHz）
   const MIN_SPEECH_FRAMES = 3;      // 最低限このフレーム数の発話がないと無視
 
   const isSupported = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
