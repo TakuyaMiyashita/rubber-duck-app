@@ -8,7 +8,7 @@
 声に出して説明しているうちに、自分でバグに気づく。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-f0b429.svg)](LICENSE)
-[![Electron](https://img.shields.io/badge/Electron-31-47848F.svg?logo=electron)](https://www.electronjs.org/)
+[![Electron](https://img.shields.io/badge/Electron-45-47848F.svg?logo=electron)](https://www.electronjs.org/)
 [![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20Windows-8b949e.svg)](#)
 [![AI Driven](https://img.shields.io/badge/Built%20with-Claude%20Opus%204.6-cc785c.svg)](https://claude.ai)
 
@@ -50,7 +50,7 @@
 ## Tech Stack
 
 ```
-Electron 31          ── クロスプラットフォーム (macOS / Windows)
+Electron 45          ── クロスプラットフォーム (macOS / Windows)
 Vanilla JS           ── フレームワークなし、IIFE モジュール構成
 CSS Custom Properties ── ダークテーマ、デザイントークン管理
 whisper.cpp          ── ローカル音声認識（API不要・オフライン）
@@ -121,7 +121,7 @@ curl -L -o models/ggml-base.bin \
 
 | OS | 形式 | 備考 |
 |----|------|------|
-| macOS 12+ | `.dmg` | 未署名。右クリック →「開く」で起動 |
+| macOS 13+ | `.dmg` | 未署名。右クリック →「開く」で起動 |
 | Windows 10+ | `.exe` | NSIS インストーラー |
 
 ## Build

@@ -15,7 +15,7 @@
 
 | レイヤー | 技術 | 理由 |
 |---------|------|------|
-| フレームワーク | Electron 31 | macOS/Windows クロスプラットフォーム |
+| フレームワーク | Electron 45 | macOS/Windows クロスプラットフォーム |
 | フロントエンド | HTML/CSS/Vanilla JS | 軽量・依存少・Electronと相性良 |
 | スタイリング | CSS Custom Properties | ダークテーマ対応、モダンなデザインシステム |
 | 音声認識 | whisper.cpp (ローカル) | オフライン日本語STT、API不要 |
