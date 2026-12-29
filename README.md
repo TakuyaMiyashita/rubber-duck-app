@@ -12,7 +12,7 @@
 [![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20Windows-8b949e.svg)](#)
 [![AI Driven](https://img.shields.io/badge/Built%20with-Claude%20Opus%204.6-cc785c.svg)](https://claude.ai)
 
-<!-- TODO: スクリーンショットを追加 -->
+<p align="center"><img src="src/renderer/assets/duck.svg" width="160" alt="Rubber Duck"></p>
 <!-- <img src="docs/screenshot.png" alt="Rubber Duck App" width="600"> -->
 
 </div>
@@ -122,7 +122,7 @@ curl -L -o models/ggml-base.bin \
 | OS | 形式 | 備考 |
 |----|------|------|
 | macOS 13+ | `.dmg` | 未署名。右クリック →「開く」で起動 |
-| Windows 10+ | `.exe` | NSIS インストーラー |
+| Windows 10+ | `.exe` | 配布なし。下記のBuildで生成可能 |
 
 ## Build
 

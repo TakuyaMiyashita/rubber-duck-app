@@ -62,7 +62,6 @@ rubber_duck_app/
 │   ├── design.md            # UI/UXデザイン仕様
 │   ├── commands.md          # 開発コマンド集
 │   └── features.md          # 機能仕様書
-├── dev-log.md               # 開発ログ（Qiita記事用）
 ├── models/                   # Whisperモデル（gitignore対象）
 │   └── ggml-base.bin         # ggml base モデル（141MB）
 ├── src/
@@ -108,5 +107,5 @@ rubber_duck_app/
 
 | OS | バージョン | パッケージ形式 |
 |----|-----------|---------------|
-| macOS | 12+ (Monterey以降) | .dmg |
+| macOS | 13+ (Ventura以降) | .dmg |
 | Windows | 10+ | .exe (NSIS installer) |
