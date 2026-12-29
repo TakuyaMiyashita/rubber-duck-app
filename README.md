@@ -121,7 +121,7 @@ curl -L -o models/ggml-base.bin \
 
 | OS | 形式 | 備考 |
 |----|------|------|
-| macOS 13+ | `.dmg` | 未署名。右クリック →「開く」で起動 |
+| macOS 13+ | `.dmg` | 未署名。macOS 14以前は右クリック →「開く」、macOS 15以降は「プライバシーとセキュリティ」から許可 |
 | Windows 10+ | `.exe` | 配布なし。下記のBuildで生成可能 |
 
 ## Build
@@ -176,6 +176,6 @@ src/
 
 <div align="center">
 
-**Built with 🤖 [Claude Opus 4.6](https://claude.ai) × AI駆動開発**
+**Built with [Claude Opus 4.6](https://claude.ai)**
 
 </div>
